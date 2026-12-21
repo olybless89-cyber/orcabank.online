@@ -28,17 +28,21 @@
      device the next visitor could resume the previous customer's chat. The account
      marker below wipes that state whenever the signed-in account changes (logout,
      different user on the same browser) and tags the chat with the current customer. --}}
+@if(config('services.smartsupp.key'))
 <!-- Smartsupp Live Chat script -->
 <script type="text/javascript">
 var _smartsupp = _smartsupp || {};
-_smartsupp.key = '41e10865189442772e1c2a30ea2928c32b38e204';
+_smartsupp.key = '{{ config('services.smartsupp.key') }}';
 window.smartsupp||(function(d) {
   var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
   s=d.getElementsByTagName('script')[0];c=d.createElement('script');
   c.type='text/javascript';c.charset='utf-8';c.async=true;
   c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
 })(document);
+</script>
+@endif
 
+<script type="text/javascript">
 (function () {
     var MARKER = 'orca_chat_account';
     var current = @json(auth()->check() ? (string) auth()->id() : null);
@@ -78,13 +82,15 @@ window.smartsupp||(function(d) {
         if (action.toLowerCase().indexOf('logout') !== -1) forget();
     }, true);
 
-    if (current) {
+    if (current && window.smartsupp) {
         smartsupp('name', @json(auth()->user()->name));
         smartsupp('email', @json(auth()->user()->email));
     }
 })();
 </script>
+@if(config('services.smartsupp.key'))
 <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+@endif
 
 {{-- End livechat code  --}}
 

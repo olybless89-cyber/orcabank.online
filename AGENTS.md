@@ -25,6 +25,19 @@ The brand name is data, not markup: `settings.site_name` is seeded from
 - Admin login: `/auth/login`. Webmail UI: `/admin/dashboard/mail`.
 - `QUEUE_CONNECTION=sync` in production, so queued jobs run inline; no worker.
 
+### Production services (Render, team `STREET`, region frankfurt)
+- `orcabank-web` — `srv-dckoahtbedkc73fu8sm0`, starter, docker, repo
+  `olybless89-cyber/orcabank.online` branch `main`, `healthCheckPath: /`.
+- `orcabank-db` — `srv-dcko9em1egvs73ac67h0`, starter, private service running
+  `docker.io/library/mysql:8.0` with a 1 GB disk at `/var/lib/mysql`. Open ports
+  must include 3306; the API defaults a new private service to 10000 only, which
+  the app cannot reach.
+- The repository is public, so Render clones it without the GitHub App — but then
+  no push webhook exists and `autoDeploy` never fires. Deploy after a push with
+  `POST /v1/services/<id>/deploys`, or install Render's GitHub App on the repo.
+- `APP_URL` must match the host actually serving the site: layouts emit absolute
+  `asset()` URLs, so a mismatch loads unstyled pages.
+
 ## Mail
 - `app/Services/Mail/SystemMailer.php` posts to the Resend API and records a
   `mail_messages` row (deposit alerts, admin compose). Everything else uses

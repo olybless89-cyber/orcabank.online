@@ -1,2 +1,7 @@
 *
 !.gitignore
+!app/
+!app/public/
+!app/public/photos/
+!app/public/photos/default-branding-logo.png
+!app/public/photos/default-branding-favicon.png

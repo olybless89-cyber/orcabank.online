@@ -18,7 +18,7 @@ class SeedDefaultSiteRecords extends Migration
         $now = now();
 
         if (Schema::hasTable('settings') && ! DB::table('settings')->where('id', 1)->exists()) {
-            $name = env('APP_NAME', 'Bank Of Dubia');
+            $name = env('APP_NAME', 'OrcaBank');
 
             DB::table('settings')->insert([
                 'id'            => 1,
@@ -56,7 +56,7 @@ class SeedDefaultSiteRecords extends Migration
         // white cards (e.g. Create New User). Only touches the built-in admin.
         if (Schema::hasTable('admins')) {
             DB::table('admins')
-                ->where('email', 'admin@seftonpro.com')
+                ->where('email', 'admin@orcabank.online')
                 ->where('dashboard_style', 'dark')
                 ->update(['dashboard_style' => 'light']);
         }

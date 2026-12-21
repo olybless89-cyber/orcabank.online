@@ -40,7 +40,7 @@ window.smartsupp||(function(d) {
 })(document);
 
 (function () {
-    var MARKER = 'bod_chat_account';
+    var MARKER = 'orca_chat_account';
     var current = @json(auth()->check() ? (string) auth()->id() : null);
 
     var forget = function () {

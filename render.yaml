@@ -38,7 +38,7 @@ services:
     healthCheckPath: /
     envVars:
       - key: APP_NAME
-        value: Bank Of Dubia
+        value: OrcaBank
       - key: APP_ENV
         value: production
       - key: APP_DEBUG

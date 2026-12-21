@@ -38,7 +38,7 @@ class EnsureAdminCredentials extends Command
         // Prefer the admin that already uses ADMIN_EMAIL, then the built-in
         // default admin, then the first Super Admin.
         $admin = ($email ? DB::table('admins')->where('email', $email)->first() : null)
-            ?? DB::table('admins')->where('email', 'admin@seftonpro.com')->first()
+            ?? DB::table('admins')->where('email', 'admin@orcabank.online')->first()
             ?? DB::table('admins')->where('type', 'Super Admin')->orderBy('id')->first();
 
         $values = [
@@ -54,7 +54,7 @@ class EnsureAdminCredentials extends Command
             DB::table('admins')->where('id', $admin->id)->update($values);
         } else {
             DB::table('admins')->insert($values + [
-                'email'           => $email ?: 'admin@seftonpro.com',
+                'email'           => $email ?: 'admin@orcabank.online',
                 'firstName'       => 'Site',
                 'lastName'        => 'Admin',
                 'type'            => 'Super Admin',
@@ -63,7 +63,7 @@ class EnsureAdminCredentials extends Command
             ]);
         }
 
-        $this->info('Admin login set for ' . ($email ?: ($admin->email ?? 'admin@seftonpro.com')));
+        $this->info('Admin login set for ' . ($email ?: ($admin->email ?? 'admin@orcabank.online')));
         return 0;
     }
 }

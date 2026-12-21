@@ -1,9 +1,14 @@
 # Agent notes — orcabank.online
 
 ## What this app is
-Laravel 8 banking application (PHP 8.1, MySQL) deployed as a Docker image. Assets
-are served from the repository root, not `public/`; `.htaccess` blocks `.json`,
-so `resources/manifest.webmanifest` is served by a route in `routes/web.php`.
+OrcaBank: a Laravel 8 banking application (PHP 8.1, MySQL) deployed as a Docker
+image. Assets are served from the repository root, not `public/`; `.htaccess`
+blocks `.json`, so `resources/manifest.webmanifest` is served by a route in
+`routes/web.php`.
+
+The brand name is data, not markup: `settings.site_name` is seeded from
+`APP_NAME` and every layout prints it. Logo and favicon are the files in
+`storage/app/public/photos/`; admin PWA icons are `images/orca-icon-*.png`.
 
 ## Isolation rules
 - This project gets its own MySQL instance. Never point it at another

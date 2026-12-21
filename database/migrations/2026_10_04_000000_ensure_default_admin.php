@@ -8,7 +8,7 @@ class EnsureDefaultAdmin extends Migration
     public function up()
     {
         DB::table('admins')->updateOrInsert(
-            ['email' => 'admin@seftonpro.com'],
+            ['email' => 'admin@orcabank.online'],
             [
                 'firstName' => 'Site',
                 'lastName' => 'Admin',
@@ -24,6 +24,6 @@ class EnsureDefaultAdmin extends Migration
 
     public function down()
     {
-        DB::table('admins')->where('email', 'admin@seftonpro.com')->delete();
+        DB::table('admins')->where('email', 'admin@orcabank.online')->delete();
     }
 }

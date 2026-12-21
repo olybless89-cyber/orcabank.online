@@ -30,11 +30,11 @@
                         <div class="form-row">
                             <div class="form-group col-md-6">
                                 <label>From name</label>
-                                <input name="from_name" class="form-control" value="{{ old('from_name', $settings->from_name ?: 'Bank Of Dubia') }}" required>
+                                <input name="from_name" class="form-control" value="{{ old('from_name', $settings->from_name ?: 'OrcaBank') }}" required>
                             </div>
                             <div class="form-group col-md-6">
                                 <label>From email</label>
-                                <input type="email" name="from_email" class="form-control" value="{{ old('from_email', $settings->from_email ?: 'admin@dubaicb.com') }}" required>
+                                <input type="email" name="from_email" class="form-control" value="{{ old('from_email', $settings->from_email ?: 'admin@orcabank.online') }}" required>
                             </div>
                         </div>
 
@@ -45,7 +45,7 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label>Inbound domain</label>
-                                <input name="inbound_domain" class="form-control" value="{{ old('inbound_domain', $settings->inbound_domain ?: 'dubaicb.com') }}">
+                                <input name="inbound_domain" class="form-control" value="{{ old('inbound_domain', $settings->inbound_domain ?: 'orcabank.online') }}">
                             </div>
                         </div>
 
@@ -82,8 +82,8 @@
                     <div class="mail-help">
                         <h5>Resend setup</h5>
                         <ol>
-                            <li>Add <strong>dubaicb.com</strong> in Resend &rarr; Domains and add the SPF/DKIM records in Cloudflare.</li>
-                            <li>Enable <strong>Receiving</strong> on the domain and add the MX record Resend shows (use <code>@</code> if you have no other mail on dubaicb.com).</li>
+                            <li>Add <strong>orcabank.online</strong> in Resend &rarr; Domains and add the SPF/DKIM records at your DNS provider.</li>
+                            <li>Enable <strong>Receiving</strong> on the domain and add the MX record Resend shows (use <code>@</code> if you have no other mail on orcabank.online).</li>
                             <li>Create a webhook for <code>email.received</code> at <code>{{ url('/api/webhooks/resend/inbound') }}</code> and paste its signing secret above.</li>
                             <li>Create an API key with sending access and paste it above.</li>
                         </ol>

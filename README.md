@@ -1,7 +1,7 @@
 # orcabank.online
 
-Standalone Laravel 8 banking application, shipped as a Docker image (PHP 8.1 +
-Apache + MySQL).
+OrcaBank — a standalone Laravel 8 banking application, shipped as a Docker image
+(PHP 8.1 + Apache + MySQL).
 
 This repository is its own project: fresh history, its own database, its own mail
 credentials and its own hosting. It shares no infrastructure with any other
@@ -35,6 +35,14 @@ Copy `.env.example` to `.env` for local work. Production values:
 | `ADMIN_EMAIL` `ADMIN_PASSWORD` | Applied on every boot by `php artisan admin:ensure` |
 | `QUEUE_CONNECTION` | `sync` |
 | `LOG_CHANNEL` | `stderr` in containers |
+
+## Branding
+
+`settings.site_name` and `site_title` are seeded from `APP_NAME` on the first
+migration; change them later in Admin → Settings. The logo and favicon live in
+`storage/app/public/photos/` (`default-branding-logo.png`,
+`default-branding-favicon.png`), and the admin webmail PWA icons are
+`images/orca-icon-192.png` and `images/orca-icon-512.png`.
 
 ## Local run
 

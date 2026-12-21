@@ -75,14 +75,14 @@ class SendDepositInitiatedEmail implements ShouldQueue
     protected function present(Deposit $deposit, $user, $settings): array
     {
         $currency = optional($settings)->currency ?: '$';
-        $siteName = optional($settings)->site_name ?: 'Bank Of Dubia';
-        $siteAddress = rtrim(optional($settings)->site_address ?: config('app.url', 'https://dubaicb.com'), '/');
+        $siteName = optional($settings)->site_name ?: 'OrcaBank';
+        $siteAddress = rtrim(optional($settings)->site_address ?: config('app.url', 'https://orcabank.online'), '/');
 
         $mailSetting = MailSetting::current();
         $supportEmail = optional($settings)->contact_email
             ?: $mailSetting->from_email
             ?: config('mail.from.address')
-            ?: 'support@dubaicb.com';
+            ?: 'support@orcabank.online';
 
         $reference = $deposit->txn_id ?: ('DEP-' . str_pad((string) $deposit->id, 6, '0', STR_PAD_LEFT));
         $amount = $currency . number_format((float) $deposit->amount, 2);

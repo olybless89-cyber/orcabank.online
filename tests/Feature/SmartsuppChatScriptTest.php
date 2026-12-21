@@ -65,7 +65,7 @@ class SmartsuppChatScriptTest extends TestCase
     {
         $partial = file_get_contents(resource_path('views/layouts/livechat.blade.php'));
 
-        $this->assertStringContainsString('bod_chat_account', $partial);
+        $this->assertStringContainsString('orca_chat_account', $partial);
         $this->assertStringContainsString('indexOf(\'smartsupp\')', $partial);
         $this->assertStringContainsString('indexOf(\'logout\')', $partial);
 

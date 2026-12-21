@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Schema;
  * Fresh databases get it from APP_NAME when the default site records are
  * seeded, so this only rewrites the stored name on existing installs.
  */
-class UpdateBankNameToBod extends Migration
+class UpdateBankNameToOrcabank extends Migration
 {
-    private const NAME = 'Bank Of Dubia';
+    private const NAME = 'OrcaBank';
 
     public function up()
     {

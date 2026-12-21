@@ -1,0 +1,15 @@
+{
+  "name": "Bank Of Dubia Mail",
+  "short_name": "BOD Mail",
+  "description": "Bank Of Dubia admin webmail",
+  "start_url": "/admin/dashboard/mail",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    { "src": "/images/bod-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/bod-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

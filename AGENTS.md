@@ -1,0 +1,50 @@
+# Agent notes — orcabank.online
+
+## What this app is
+Laravel 8 banking application (PHP 8.1, MySQL) deployed as a Docker image. Assets
+are served from the repository root, not `public/`; `.htaccess` blocks `.json`,
+so `resources/manifest.webmanifest` is served by a route in `routes/web.php`.
+
+## Isolation rules
+- This project gets its own MySQL instance. Never point it at another
+  deployment's database: the boot entrypoint runs `php artisan migrate --force`
+  and `php artisan admin:ensure`, which rewrites the admin login.
+- Own mail credentials (`RESEND_API_KEY`, `MAIL_FROM_ADDRESS`, admin alert
+  address). Sharing them means one brand mailing the other's customers.
+- Never push this code to a repository that auto-deploys a different site.
+
+## Where it runs
+- Build: `Dockerfile` (php:8.1-apache) + `docker-entrypoint.sh` (waits for MySQL,
+  migrates, `php artisan admin:ensure`, then Apache on `$PORT`).
+- Blueprint: `render.yaml` (`orcabank-web`, `orcabank-db`) or `railway.json`.
+- Admin login: `/auth/login`. Webmail UI: `/admin/dashboard/mail`.
+- `QUEUE_CONNECTION=sync` in production, so queued jobs run inline; no worker.
+
+## Mail
+- `app/Services/Mail/SystemMailer.php` posts to the Resend API and records a
+  `mail_messages` row (deposit alerts, admin compose). Everything else uses
+  Laravel's `Mail::` facade: welcome, password reset, contact form, withdrawals,
+  ROI, subscriptions.
+- `Mail::` sends need `MAIL_MAILER=smtp`. With `MAIL_MAILER=log` every message is
+  written to the log and never delivered.
+- Admin alerts go to `Settings::contact_email`. When it is blank the mail is
+  dropped, so the contact handlers check it and return an error instead of a
+  false success.
+
+## Gotchas
+- `dispatchAfterResponse()` returns void. Chaining `->onConnection()` on it throws
+  `Call to a member function onConnection() on null` — the request 500s even
+  though the mail still sends. Pin the connection with
+  `$this->connection = 'sync';` in the job constructor instead.
+- Every deploy invalidates sessions; re-login and re-fetch the CSRF token before
+  POSTing.
+- `ManageWithdrawalController::pwithdrawal()` overwrites `created_at` with
+  `$request->date` (null when the field is blank), so approved/rejected
+  withdrawals lose their real date.
+- PHP CLI is available in the sandbox; `composer` and `vendor/` are not. `php -l`
+  will not catch trait property conflicts, so check any class property that a
+  `Queueable`/`Dispatchable` trait also declares.
+
+## Packaging
+`scripts/package-branch.sh` builds `dist/orcabank.online-main-<shortsha>.zip`
+plus a `.sha256` from the commit, not the worktree.

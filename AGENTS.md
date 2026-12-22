@@ -27,6 +27,11 @@ The brand name is data, not markup: `settings.site_name` is seeded from
   migrates, `php artisan admin:ensure`, then Apache on `$PORT`).
 - Blueprint: `render.yaml` (`orcabank-web`, `orcabank-db`) or `railway.json`.
 - Admin login: `/auth/login`. Webmail UI: `/admin/dashboard/mail`.
+- Installable app: `resources/manifest.webmanifest` (served at
+  `/manifest.webmanifest`) names it "OrcaBank Mail" and starts at the inbox. The
+  scope is `/` on purpose — with `/admin/` a fresh install handed the login to the
+  browser instead of keeping it in the app. Icons live in `images/`; the 180px and
+  maskable files are generated from the 512px one.
 - `QUEUE_CONNECTION=sync` in production, so queued jobs run inline; no worker.
 
 ## Mail

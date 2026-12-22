@@ -28,6 +28,24 @@ The brand name is data, not markup: `settings.site_name` is seeded from
 - Admin login: `/auth/login`. Webmail UI: `/admin/dashboard/mail`.
 - `QUEUE_CONNECTION=sync` in production, so queued jobs run inline; no worker.
 
+## Mail
+Two independent senders, both pointing at Resend:
+- `Mail::` (contact form, password reset, welcome) uses SMTP. Credentials come
+  from `MAIL_*` env; the `settings` table columns (`mail_server`, `smtp_host`,
+  `emailfrom`, ...) override them when filled, so leave those blank in the admin
+  UI or the two drift apart.
+- `SystemMailer` (webmail, deposit/withdrawal notices) posts to the Resend API
+  with `RESEND_API_KEY` and needs `mail_settings.from_email`; the row is not
+  seeded, so a fresh database sends nothing until an admin saves the mail
+  settings page once.
+
+Receiving is Resend inbound, not IMAP: `POST /api/webhooks/resend/inbound`
+verifies the Svix signature with `RESEND_WEBHOOK_SECRET`, fetches the message
+from `/emails/receiving/{id}`, and files it in the webmail inbox. The domain's
+MX record decides this, so any address at the domain lands in the inbox.
+The same endpoint also updates delivery status from `email.sent`, `email.delivered`,
+`email.bounced`, `email.complained` and `email.failed`.
+
 ### Production services (Render, team `STREET`, region frankfurt)
 - `orcabank-web` — `srv-dckoahtbedkc73fu8sm0`, starter, docker, repo
   `olybless89-cyber/orcabank.online` branch `main`, `healthCheckPath: /`.

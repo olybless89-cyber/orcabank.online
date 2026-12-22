@@ -52,6 +52,10 @@
 @media (max-width:767px){
 .mail-shell{padding:12px;border-radius:10px}
 .mail-compose-btn{display:none}
+.mail-header-actions{display:flex;gap:8px;align-items:center}
+.mail-install-btn{border:1px solid #cbd5e1;background:#fff;color:#0b1f3a;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.mail-install-btn:hover{background:#f1f5f9}
+.mail-install-hint{margin:0 0 12px;padding:10px 12px;background:#f1f5f9;border-radius:8px;color:#334155;font-size:13px}
 .mail-fab{display:flex}
 .mail-from{width:110px;flex-basis:110px;font-size:12px}
 .mail-snippet{display:none}

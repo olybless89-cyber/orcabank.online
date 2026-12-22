@@ -1,15 +1,21 @@
 {
+  "id": "/admin/dashboard/mail",
   "name": "OrcaBank Mail",
-  "short_name": "OrcaBank",
-  "description": "OrcaBank admin webmail",
+  "short_name": "Mail",
+  "description": "OrcaBank webmail inbox",
   "start_url": "/admin/dashboard/mail",
-  "scope": "/admin/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#0b1f3a",
   "icons": [
     { "src": "/images/orca-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/images/orca-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/images/orca-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/orca-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Inbox", "short_name": "Inbox", "url": "/admin/dashboard/mail" },
+    { "name": "Compose", "short_name": "Compose", "url": "/admin/dashboard/mail/compose" }
   ]
 }

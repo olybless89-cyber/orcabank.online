@@ -18,10 +18,15 @@
                             <h3 class="mail-title">Mail</h3>
                             <p class="mail-subtitle">{{ $unread }} unread</p>
                         </div>
-                        <a href="{{ route('admin.mail.compose') }}" class="btn btn-primary btn-round mail-compose-btn">
-                            <i class="fa fa-pen"></i> Compose
-                        </a>
+                        <div class="mail-header-actions">
+                            @include('admin.mail._install')
+                            <a href="{{ route('admin.mail.compose') }}" class="btn btn-primary btn-round mail-compose-btn">
+                                <i class="fa fa-pen"></i> Compose
+                            </a>
+                        </div>
                     </div>
+
+                    <p id="mail-install-hint" class="mail-install-hint" hidden></p>
 
                     @include('admin.mail._flash')
 

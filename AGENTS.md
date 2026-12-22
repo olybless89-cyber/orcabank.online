@@ -18,7 +18,8 @@ The brand name is data, not markup: `settings.site_name` is seeded from
   address). Sharing them means one brand mailing the other's customers.
 - Own live chat key. `SMARTSUPP_KEY` is read through `config('services.smartsupp.key')`
   and the widget is skipped when it is empty; a copied key routes this site's
-  visitors into the other brand's inbox.
+  visitors into the other brand's inbox. The key set on Render belongs to the
+  OrcaBank account and differs from the one the other brand ships.
 - Never push this code to a repository that auto-deploys a different site.
 
 ## Where it runs
